@@ -170,3 +170,46 @@ Implementation and merge record: https://github.com/ling0021/script-production-c
 
 The personal implementation branch is `project-implementation`. Use `main` for
 the final working project. Submit the repository link, presentation and PDF.
+
+## Final project: multi-scene production checklist
+
+The final version runs the scene agent separately for each registered scene, then
+builds a shooting-day props and locations checklist. Each scene report also
+retains the character and action extractions, questions and model/tool trace.
+
+1. Start Ollama and make the local `qwen3:8b` model available as described above.
+2. From the repository root, run:
+
+   ```sh
+   python3 shooting_day.py --output runs/final_run.json
+   python3 evaluate_final.py runs/final_run.json
+   python3 -m unittest discover -s tests -v
+   ```
+
+`examples/shoot_day.json` has the ordered scene IDs and the identities a human
+has confirmed. Each approved mention is a scene ID and the phrase expected in
+that scene. The checked quote must exist in that exact scene. All mentions in
+an approved group must be present before the group is merged. Similar names
+are surfaced for review and unapproved entries retain their own sources. A
+failed scene has its own failure entry and makes the output partial.
+
+`examples/reference.json` is the handwritten fixture reference. By construction,
+the repair-shop folder and camera are distinct assets. The two studio cameras
+refer to the same asset in the reference, but are deliberately left unapproved
+in the input manifest. This tests the tradeoff between incorrect merges and
+extra human review. The handoff scene lacks a named setting and says only
+“the item” for the object being handed over.
+
+The evaluator compares exact-name grouping with approved-identity grouping on
+the same saved extraction. It scores cross-scene mention pairs and separately
+counts missing and extra extracted mentions. Saved evidence can be checked
+without a model call:
+
+```sh
+python3 evaluate_final.py evidence/final/run.json
+```
+
+The reference and the human-approved manifest overlap by design: the shortlist
+is a source for the proposed method, not an independent blind test. Treat the
+experiment as a check of guarded grouping on these fixtures. The small set and
+single corrected run do not estimate reliability on arbitrary scripts.

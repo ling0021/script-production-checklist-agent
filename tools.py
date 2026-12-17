@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CATEGORIES = ("characters", "locations", "props", "actions")
-SCENES = {"complete": "complete.txt", "incomplete": "incomplete.txt"}
+SCENES = {name: name + ".txt" for name in
+          ("complete", "incomplete", "packing", "return", "repair", "handoff")}
 
 
 def rejected(message):
@@ -19,7 +20,7 @@ def read_scene(arguments, state):
         return rejected("Provide only scene_id.")
     scene_id = arguments["scene_id"]
     if not isinstance(scene_id, str) or scene_id not in SCENES:
-        return rejected("Unknown scene_id. Allowed: complete, incomplete.")
+        return rejected("Unknown scene_id. Choose a registered scene.")
     # Explicit, opt-in experiment: one transient read failure, not a real outage.
     if state.get("test_read_failures_remaining", 0) > 0:
         state["test_read_failures_remaining"] -= 1
