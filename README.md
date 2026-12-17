@@ -12,7 +12,7 @@ From the repository root:
 
 ```sh
 python3 shooting_day.py --output runs/final_run.json
-python3 evaluate_final.py runs/final_run.json
+python3 evaluate_final.py runs/final_run.json --report-scope development
 ```
 
 The default input, `examples/shoot_day.json`, lists four registered scenes and human-approved identities. Each approval names the scene and the phrase expected in it. Python requires every approved mention to have a checked quote before merging. A failed scene is listed separately, and the batch status indicates partial results. New reports go under `runs/`.
@@ -25,13 +25,28 @@ These commands use the saved runs and need no model service:
 python3 -m unittest discover -s tests -v
 python3 audit_final.py evidence/final/run.json
 python3 audit_final.py evidence/final/run_initial.json
-python3 evaluate_final.py evidence/final/run.json
-python3 evaluate_final.py evidence/final/run_initial.json
+python3 evaluate_final.py evidence/final/run.json --report-scope development
+python3 evaluate_final.py evidence/final/run_initial.json --report-scope development
 ```
 
 The audit replays recorded actions with the source files and tools, verifies tool returns and stop reasons, and rebuilds each saved checklist. The initial experiment used a different model-driver fingerprint. Its original model invocation is available as a saved trace for replay.
 
-The evaluator compares exact-name and human-approved grouping using the same extracted mentions. The handwritten fixture reference marks which pairs represent the same prop or location. The approval list includes identities also in the reference, so the comparison tests enforcement of those approvals. The first and corrected runs had 11/14 and 10/14 matches against expected mentions, respectively. Verified finishes increased from 3/4 to 4/4, while correct approved pairs decreased from three to two. The corrected prompt used wording from the development scenes, including “wooden table,” “silver camera” and “workbench.”
+The evaluator compares exact-name and human-approved grouping on identical
+extractions. The reference lists which cross-scene pairs represent the same
+prop or setting. The human approvals overlap the reference, so scores test
+how the program applies those approvals. The report's scope is defined in
+`examples/report_scope.json` and applied to both policies and the reference.
+
+| Run | Verified scene finishes | Expected prop and location mentions found |
+| --- | ---: | ---: |
+| Initial | 3/4 | 9/10 |
+| Corrected | 4/4 | 10/10 |
+
+The corrected run recorded one extra location by treating a relative position
+as a named setting. Exact-name grouping produced six wrong pairs and
+human-approved grouping produced zero. Both policies missed one of three true
+pairs. Report scores are saved as `evidence/final/report_*_metrics.json`.
+Earlier scores are preserved and can be reproduced without `--report-scope`.
 
 ## Check new scenes
 
@@ -39,10 +54,14 @@ The three gallery and market scenes were written after the final prompt was fixe
 
 ```sh
 python3 run_holdout.py run --manifest examples/holdout_day.json --output runs/holdout.json
-python3 run_holdout.py score runs/holdout.json --reference examples/holdout_reference.json
+python3 run_holdout.py score runs/holdout.json --reference examples/holdout_reference.json --report-scope holdout
 python3 run_holdout.py audit evidence/final/holdout_run.json
-python3 run_holdout.py score evidence/final/holdout_run.json --reference examples/holdout_reference.json
+python3 run_holdout.py score evidence/final/holdout_run.json --reference examples/holdout_reference.json --report-scope holdout
 ```
+
+The new-scene run found all 8 expected mentions and finished all 3 scenes.
+Exact-name grouping produced 2 wrong pairs. Human-approved grouping produced
+0 wrong pairs and missed 1 of the 3 true pairs.
 
 ## Mini project history
 

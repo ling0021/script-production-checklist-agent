@@ -1,0 +1,4 @@
+{
+  "development": ["wooden table", "workbench"],
+  "holdout": ["bench", "canopy"]
+}
