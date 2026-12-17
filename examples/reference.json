@@ -1,0 +1,16 @@
+{
+  "locations": [
+    [["packing", "community studio"], ["return", "community studio"]],
+    [["repair", "repair shop"]]
+  ],
+  "props": [
+    [["packing", "blue folder"], ["return", "blue production folder"]],
+    [["packing", "wooden table"], ["return", "wooden table"]],
+    [["packing", "silver camera"], ["return", "silver camera"]],
+    [["repair", "blue folder"]],
+    [["repair", "silver camera"]],
+    [["repair", "workbench"]],
+    [["handoff", "wooden table"]],
+    [["handoff", "silver camera"]]
+  ]
+}

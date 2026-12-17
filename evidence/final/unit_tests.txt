@@ -1,3 +1,7 @@
+test_approved_alias_merges_but_same_name_stays_separate (test_shooting_day.ShootingDayTests.test_approved_alias_merges_but_same_name_stays_separate) ... ok
+test_comparison_holds_extraction_fixed (test_shooting_day.ShootingDayTests.test_comparison_holds_extraction_fixed) ... ok
+test_cross_scene_quote_is_rejected (test_shooting_day.ShootingDayTests.test_cross_scene_quote_is_rejected) ... ok
+test_failed_scene_cannot_create_a_partial_merge (test_shooting_day.ShootingDayTests.test_failed_scene_cannot_create_a_partial_merge) ... ok
 test_compare_before_read (test_tools.ToolTests.test_compare_before_read) ... ok
 test_extra_arguments_rejected (test_tools.ToolTests.test_extra_arguments_rejected) ... ok
 test_finish_must_match_observation (test_tools.ToolTests.test_finish_must_match_observation) ... ok
@@ -19,6 +23,6 @@ test_value_not_in_evidence_rejected (test_tools.ToolTests.test_value_not_in_evid
 test_wrong_requested_scene (test_tools.ToolTests.test_wrong_requested_scene) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.002s
+Ran 23 tests in 0.003s
 
 OK

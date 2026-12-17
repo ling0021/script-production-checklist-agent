@@ -1,0 +1,175 @@
+{
+  "scene_runs": [
+    {
+      "scene": "packing",
+      "verified": true,
+      "steps": 3,
+      "seconds": 11.27,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "return",
+      "verified": true,
+      "steps": 3,
+      "seconds": 12.08,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "repair",
+      "verified": true,
+      "steps": 3,
+      "seconds": 12.18,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "handoff",
+      "verified": true,
+      "steps": 3,
+      "seconds": 14.34,
+      "status": "needs_clarification"
+    }
+  ],
+  "extraction": {
+    "expected": 14,
+    "found": 10,
+    "omitted": [
+      [
+        "props",
+        "handoff",
+        "wooden table"
+      ],
+      [
+        "props",
+        "packing",
+        "wooden table"
+      ],
+      [
+        "props",
+        "repair",
+        "workbench"
+      ],
+      [
+        "props",
+        "return",
+        "wooden table"
+      ]
+    ],
+    "extra": [
+      [
+        "locations",
+        "handoff",
+        "beside a wooden table"
+      ]
+    ]
+  },
+  "expected_merge_pairs": 4,
+  "exact_name": {
+    "correct_merges": 2,
+    "wrong_merges": 6,
+    "missed_merges": 2
+  },
+  "approved_identity": {
+    "correct_merges": 2,
+    "wrong_merges": 0,
+    "missed_merges": 2
+  },
+  "exact_wrong_pairs": [
+    [
+      "props",
+      [
+        "handoff",
+        "silver camera"
+      ],
+      [
+        "packing",
+        "silver camera"
+      ]
+    ],
+    [
+      "props",
+      [
+        "handoff",
+        "silver camera"
+      ],
+      [
+        "repair",
+        "silver camera"
+      ]
+    ],
+    [
+      "props",
+      [
+        "handoff",
+        "silver camera"
+      ],
+      [
+        "return",
+        "silver camera"
+      ]
+    ],
+    [
+      "props",
+      [
+        "packing",
+        "blue folder"
+      ],
+      [
+        "repair",
+        "blue folder"
+      ]
+    ],
+    [
+      "props",
+      [
+        "packing",
+        "silver camera"
+      ],
+      [
+        "repair",
+        "silver camera"
+      ]
+    ],
+    [
+      "props",
+      [
+        "repair",
+        "silver camera"
+      ],
+      [
+        "return",
+        "silver camera"
+      ]
+    ]
+  ],
+  "approved_missed_pairs": [
+    [
+      "props",
+      [
+        "packing",
+        "silver camera"
+      ],
+      [
+        "return",
+        "silver camera"
+      ]
+    ],
+    [
+      "props",
+      [
+        "packing",
+        "wooden table"
+      ],
+      [
+        "return",
+        "wooden table"
+      ]
+    ]
+  ],
+  "review_candidates": 8,
+  "questions": [
+    {
+      "scene": "handoff",
+      "question": "What is the item referred to in this scene?"
+    }
+  ]
+}

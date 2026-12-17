@@ -1,0 +1,7 @@
+{
+  "scenes": ["gallery_open", "gallery_close", "market_setup"],
+  "confirmed_assets": [
+    {"category": "props", "label": "Gallery easel", "mentions": [["gallery_open", "brass easel"], ["gallery_close", "brass display easel"]]},
+    {"category": "locations", "label": "West Gallery", "mentions": [["gallery_open", "WEST GALLERY"], ["gallery_close", "WEST GALLERY"]]}
+  ]
+}

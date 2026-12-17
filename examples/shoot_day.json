@@ -1,0 +1,8 @@
+{
+  "scenes": ["packing", "return", "repair", "handoff"],
+  "confirmed_assets": [
+    {"category": "props", "label": "Blue production folder", "mentions": [["packing", "blue folder"], ["return", "blue production folder"]]},
+    {"category": "props", "label": "Studio wooden table", "mentions": [["packing", "wooden table"], ["return", "wooden table"]]},
+    {"category": "locations", "label": "Community Studio", "mentions": [["packing", "COMMUNITY STUDIO"], ["return", "COMMUNITY STUDIO"]]}
+  ]
+}

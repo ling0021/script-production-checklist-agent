@@ -1,0 +1,87 @@
+{
+  "scene_runs": [
+    {
+      "scene": "gallery_open",
+      "verified": true,
+      "steps": 4,
+      "seconds": 25.89,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "gallery_close",
+      "verified": true,
+      "steps": 4,
+      "seconds": 21.42,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "market_setup",
+      "verified": true,
+      "steps": 3,
+      "seconds": 10.06,
+      "status": "ready_for_human_review"
+    }
+  ],
+  "extraction": {
+    "expected": 10,
+    "found": 9,
+    "omitted": [
+      [
+        "props",
+        "market_setup",
+        "canopy"
+      ]
+    ],
+    "extra": []
+  },
+  "expected_merge_pairs": 3,
+  "exact_name": {
+    "correct_merges": 2,
+    "wrong_merges": 2,
+    "missed_merges": 1
+  },
+  "approved_identity": {
+    "correct_merges": 2,
+    "wrong_merges": 0,
+    "missed_merges": 1
+  },
+  "exact_wrong_pairs": [
+    [
+      "props",
+      [
+        "gallery_close",
+        "linen banner"
+      ],
+      [
+        "market_setup",
+        "linen banner"
+      ]
+    ],
+    [
+      "props",
+      [
+        "gallery_open",
+        "linen banner"
+      ],
+      [
+        "market_setup",
+        "linen banner"
+      ]
+    ]
+  ],
+  "approved_missed_pairs": [
+    [
+      "props",
+      [
+        "gallery_close",
+        "linen banner"
+      ],
+      [
+        "gallery_open",
+        "linen banner"
+      ]
+    ]
+  ],
+  "review_candidates": 3,
+  "questions": []
+}
