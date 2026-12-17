@@ -1,0 +1,13 @@
+{
+  "locations": [
+    [["gallery_open", "west gallery"], ["gallery_close", "west gallery"]],
+    [["market_setup", "river market"]]
+  ],
+  "props": [
+    [["gallery_open", "brass easel"], ["gallery_close", "brass display easel"]],
+    [["gallery_open", "linen banner"], ["gallery_close", "linen banner"]],
+    [["market_setup", "linen banner"]],
+    [["gallery_open", "bench"]],
+    [["market_setup", "canopy"]]
+  ]
+}

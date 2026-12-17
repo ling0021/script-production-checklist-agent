@@ -1,12 +1,8 @@
-GitHub submission - individual project: Ling Yang
+Final project GitHub submission
 
 Repository: https://github.com/ling0021/script-production-checklist-agent
-Implementation pull request: https://github.com/ling0021/script-production-checklist-agent/pull/1
-Branch: project-implementation -> main
 
-The pull request records the implementation and merge history.
-Use main for the final working project. The ZIP excludes Git history; the remote
-repository preserves commits and the pull request.
-
-Submit the repository link, deliverables/Project_Presentation.pptx and
-deliverables/Project_Report.pdf through the assignment.
+Commit the final project changes on the final-project branch.
+Push final-project to origin.
+Open a pull request with main as the base and final-project as the compare branch.
+Merge the pull request and verify the final code and README appear on main.
