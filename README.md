@@ -213,3 +213,7 @@ The reference and the human-approved manifest overlap by design: the shortlist
 is a source for the proposed method, not an independent blind test. Treat the
 experiment as a check of guarded grouping on these fixtures. The small set and
 single corrected run do not estimate reliability on arbitrary scripts.
+
+The earlier `verify_reports.py` checks bind the three mini-project reports to
+their original code hashes. To reproduce those historical checks, run that
+script at commit `5cd5367`. Use `evaluate_final.py` for the final-project reports.
