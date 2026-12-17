@@ -4,9 +4,10 @@ Final project recording guide (4–6 minutes)
 2. Show the input manifest with cat examples/shoot_day.json.
 3. Run python3 shooting_day.py --output runs/recording_run.json.
    Show a model action, the tool response, and a confirmed group with source quotes.
-4. Show the handoff screenshot on the second recording slide. Explain the quote
+4. Show the handoff screenshot on the handoff slide. Explain the quote
    rejection, the first run's step-limit stop, and the rerun's clarification question.
 5. Run python3 audit_final.py evidence/final/run.json to replay the saved report run.
-   Run python3 evaluate_final.py evidence/final/run.json to reproduce its scores.
+   Run python3 evaluate_final.py evidence/final/run.json --report-scope development
+   to reproduce the report scores.
    If showing a fresh run, identify which results are from the saved report.
-6. Return to the poster and discuss the missed extractions and the merge comparison.
+6. Return to the poster and discuss the handoff location issue and the merge comparison.

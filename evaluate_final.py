@@ -1,11 +1,13 @@
 """Compare cross-scene grouping policies on identical saved extractions."""
 import argparse
 from collections import defaultdict
+from copy import deepcopy
 from itertools import combinations
 import json
 from pathlib import Path
 
 from shooting_day import build_checklist, checked_mentions, normalize, write_json
+from tools import ROOT
 
 
 def pairs(groups):
@@ -65,13 +67,46 @@ def evaluate(record, reference):
     }
 
 
+def apply_report_scope(record, reference, excluded_props):
+    """Use the same exclusions for reference, extracted props and approved groups."""
+    scoped_record = deepcopy(record)
+    scoped_reference = deepcopy(reference)
+    groups = [
+        [mention for mention in group if normalize(mention[1]) not in excluded_props]
+        for group in reference["props"]
+    ]
+    scoped_reference["props"] = [group for group in groups if group]
+
+    for report in scoped_record["reports"]:
+        if report["verified_completion"]:
+            checklist = report["result"]["checklist"]
+            checklist["props"] = [
+                item for item in checklist["props"]
+                if normalize(item["value"]) not in excluded_props
+            ]
+    manifest = scoped_record["manifest"]
+    manifest["confirmed_assets"] = [
+        group for group in manifest["confirmed_assets"]
+        if group["category"] != "props"
+        or all(normalize(value) not in excluded_props for _, value in group["mentions"])
+    ]
+    return scoped_record, scoped_reference
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--reference", type=Path, default=Path("examples/reference.json"))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--report-scope", choices=("development", "holdout"),
+                        help="Use the prop scope used in the final report.")
     args = parser.parse_args()
-    result = evaluate(json.loads(args.run.read_text()), json.loads(args.reference.read_text()))
+    record = json.loads(args.run.read_text())
+    reference = json.loads(args.reference.read_text())
+    if args.report_scope:
+        scopes = json.loads((ROOT / "examples" / "report_scope.json").read_text())
+        record, reference = apply_report_scope(record, reference, set(scopes[args.report_scope]))
+    result = evaluate(record, reference)
     print(json.dumps(result, indent=2))
     if args.output:
         write_json(args.output, result)

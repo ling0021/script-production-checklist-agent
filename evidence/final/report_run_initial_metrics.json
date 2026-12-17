@@ -1,0 +1,105 @@
+{
+  "scene_runs": [
+    {
+      "scene": "packing",
+      "verified": true,
+      "steps": 3,
+      "seconds": 11.91,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "return",
+      "verified": true,
+      "steps": 3,
+      "seconds": 9.63,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "repair",
+      "verified": true,
+      "steps": 3,
+      "seconds": 8.14,
+      "status": "ready_for_human_review"
+    },
+    {
+      "scene": "handoff",
+      "verified": false,
+      "steps": 8,
+      "seconds": 52.84,
+      "status": "step_limit"
+    }
+  ],
+  "extraction": {
+    "expected": 10,
+    "found": 9,
+    "omitted": [
+      [
+        "props",
+        "handoff",
+        "silver camera"
+      ]
+    ],
+    "extra": []
+  },
+  "expected_merge_pairs": 3,
+  "exact_name": {
+    "correct_merges": 2,
+    "wrong_merges": 3,
+    "missed_merges": 1
+  },
+  "approved_identity": {
+    "correct_merges": 2,
+    "wrong_merges": 0,
+    "missed_merges": 1
+  },
+  "exact_wrong_pairs": [
+    [
+      "props",
+      [
+        "packing",
+        "blue folder"
+      ],
+      [
+        "repair",
+        "blue folder"
+      ]
+    ],
+    [
+      "props",
+      [
+        "packing",
+        "silver camera"
+      ],
+      [
+        "repair",
+        "silver camera"
+      ]
+    ],
+    [
+      "props",
+      [
+        "repair",
+        "silver camera"
+      ],
+      [
+        "return",
+        "silver camera"
+      ]
+    ]
+  ],
+  "approved_missed_pairs": [
+    [
+      "props",
+      [
+        "packing",
+        "silver camera"
+      ],
+      [
+        "return",
+        "silver camera"
+      ]
+    ]
+  ],
+  "review_candidates": 5,
+  "questions": []
+}
